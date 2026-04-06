@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Request an appointment at WellSpring Family Clinic. Fill out the form and our team will confirm your booking shortly." />
+  <meta name="keywords" content="book appointment, clinic appointment, request appointment, family clinic booking" />
+  <title>Book Appointment – WellSpring Family Clinic</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+  <style>
+    .hide-form { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="WellSpring Family Clinic Home">
+        <div class="logo-icon" aria-hidden="true">✚</div>
+        <span>WellSpring<br><small style="font-size:0.65rem;font-weight:400;font-family:'DM Sans',sans-serif;opacity:0.7">Family Clinic</small></span>
+      </a>
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+        <li role="none"><a href="services.html" role="menuitem">Services</a></li>
+        <li role="none"><a href="bmi.html" role="menuitem">BMI Calculator</a></li>
+        <li role="none"><a href="appointment.html" role="menuitem" class="active">Appointments</a></li>
+        <li role="none"><a href="about.html" role="menuitem">About Us</a></li>
+        <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        <li role="none"><a href="appointment.html" class="nav-cta" role="menuitem">Book Now</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Toggle mobile menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <header class="page-hero" aria-labelledby="appt-page-title">
+    <div class="container">
+      <div class="tag" style="background:rgba(255,255,255,0.15);color:var(--gold-light)">Easy Booking</div>
+      <h1 id="appt-page-title">Request an Appointment</h1>
+      <p>Fill out the form below and our team will confirm your appointment within 24 hours. We look forward to seeing you!</p>
+    </div>
+  </header>
+
+  <!-- ===== APPOINTMENT SECTION ===== -->
+  <section class="section" aria-labelledby="appt-section-heading">
+    <div class="container">
+      <div class="appointment-wrapper">
+
+        <!-- Info Column -->
+        <div class="appointment-info reveal-left">
+          <div class="tag">Before You Book</div>
+          <h2 id="appt-section-heading">What to Expect</h2>
+          <p>We strive to make booking your appointment as simple and stress-free as possible. Here's what happens after you submit your request.</p>
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">📧</div>
+              <div>
+                <h4>Confirmation Email</h4>
+                <p>You'll receive a confirmation within 24 hours with your appointment details and any preparation instructions.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">📞</div>
+              <div>
+                <h4>We May Call You</h4>
+                <p>If we need to adjust your preferred time, a staff member will call the number provided to arrange an alternative.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">📋</div>
+              <div>
+                <h4>Bring Your Details</h4>
+                <p>Please bring any relevant medical records, your Medicare card, and a list of current medications to your appointment.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">⏰</div>
+              <div>
+                <h4>Arrive 10 Minutes Early</h4>
+                <p>New patients are encouraged to arrive 10 minutes before their scheduled time to complete a brief intake form.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">🆘</div>
+              <div>
+                <h4>Urgent? Call Us Directly</h4>
+                <p>For urgent medical needs, please call <strong><a href="tel:+61312345678">(03) 1234 5678</a></strong> or visit our clinic directly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="appointment-form-card reveal-right">
+          <div id="appointmentFormInner">
+            <div class="tag">Appointment Request</div>
+            <h3 style="margin-bottom:24px;font-size:1.5rem">Book Your Visit</h3>
+
+            <form id="appointmentForm" novalidate aria-label="Appointment request form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="apptName">Full Name <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+                  <input type="text" id="apptName" name="name" class="form-input" placeholder="Jane Smith" aria-required="true" aria-describedby="apptNameError" />
+                  <div class="error-msg" id="apptNameError" role="alert">Please enter your full name.</div>
+                </div>
+                <div class="form-group">
+                  <label for="apptPhone">Phone Number <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+                  <input type="tel" id="apptPhone" name="phone" class="form-input" placeholder="04XX XXX XXX" aria-required="true" aria-describedby="apptPhoneError" />
+                  <div class="error-msg" id="apptPhoneError" role="alert">Please enter your phone number.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="apptEmail">Email Address <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+                <input type="email" id="apptEmail" name="email" class="form-input" placeholder="jane@example.com" aria-required="true" aria-describedby="apptEmailError" />
+                <div class="error-msg" id="apptEmailError" role="alert">Please enter a valid email address.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="apptDate">Preferred Date <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+                  <input type="date" id="apptDate" name="date" class="form-input" aria-required="true" aria-describedby="apptDateError" />
+                  <div class="error-msg" id="apptDateError" role="alert">Please select a preferred date.</div>
+                </div>
+                <div class="form-group">
+                  <label for="apptTime">Preferred Time</label>
+                  <select id="apptTime" name="time" class="form-select" aria-label="Preferred appointment time">
+                    <option value="">— Select a time —</option>
+                    <option>8:00 AM – 9:00 AM</option>
+                    <option>9:00 AM – 10:00 AM</option>
+                    <option>10:00 AM – 11:00 AM</option>
+                    <option>11:00 AM – 12:00 PM</option>
+                    <option>1:00 PM – 2:00 PM</option>
+                    <option>2:00 PM – 3:00 PM</option>
+                    <option>3:00 PM – 4:00 PM</option>
+                    <option>4:00 PM – 5:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="apptService">Service Required</label>
+                <select id="apptService" name="service" class="form-select" aria-label="Select service">
+                  <option value="">— Select a service —</option>
+                  <option>General Consultation</option>
+                  <option>Immunization / Vaccination</option>
+                  <option>Family Health Check</option>
+                  <option>Paediatric Care</option>
+                  <option>Women's Health</option>
+                  <option>Mental Health</option>
+                  <option>Chronic Disease Management</option>
+                  <option>Travel Medicine</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="apptMessage">Additional Information</label>
+                <textarea id="apptMessage" name="message" class="form-textarea" placeholder="Please briefly describe your reason for the visit or any special requirements (optional)..." aria-label="Additional information about your appointment"></textarea>
+              </div>
+
+              <div style="background:var(--green-pale);border-radius:var(--radius-sm);padding:16px;margin-bottom:24px;font-size:0.85rem;color:var(--text-mid)">
+                <strong>🔒 Privacy Note:</strong> Your personal information is kept strictly confidential and used only for appointment management. We comply with the Australian Privacy Act 1988.
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:16px">
+                📅 Submit Appointment Request
+              </button>
+            </form>
+          </div>
+
+          <!-- Success Message -->
+          <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">🎉</div>
+            <h3>Appointment Request Received!</h3>
+            <p style="color:var(--text-mid);margin-bottom:24px">Thank you for reaching out. Our team will review your request and send a confirmation email within 24 hours. If you have any urgent queries, please call us directly.</p>
+            <a href="index.html" class="btn btn-primary">← Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section section--alt" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="tag">Common Questions</div>
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="services-grid" style="margin-top:48px">
+        <article class="service-card reveal delay-1">
+          <div class="service-icon" aria-hidden="true">❓</div>
+          <h3>Do I need a referral?</h3>
+          <p>No referral is needed for most GP consultations. Some specialist services may require one — our team will advise you during booking.</p>
+        </article>
+        <article class="service-card reveal delay-2">
+          <div class="service-icon" aria-hidden="true">💳</div>
+          <h3>What payment methods do you accept?</h3>
+          <p>We accept Medicare, EFTPOS, credit cards, and cash. Bulk billing may be available for eligible patients — please enquire when booking.</p>
+        </article>
+        <article class="service-card reveal delay-3">
+          <div class="service-icon" aria-hidden="true">🔄</div>
+          <h3>Can I reschedule?</h3>
+          <p>Yes! Please call us at least 24 hours before your appointment to reschedule at no extra charge. Late cancellations may incur a fee.</p>
+        </article>
+        <article class="service-card reveal delay-4">
+          <div class="service-icon" aria-hidden="true">👨‍👩‍👧</div>
+          <h3>Can I book for my family?</h3>
+          <p>Absolutely. You can book appointments for multiple family members. Just submit a separate form for each person or mention it in your message.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:16px"><div class="logo-icon">✚</div><span>WellSpring<br><small style="font-size:0.65rem;font-weight:400;opacity:0.7">Family Clinic</small></span></a>
+          <p>Providing compassionate, expert healthcare to families in our community since 2009.</p>
+          <div class="social-links"><a href="#" class="social-link" aria-label="Facebook">📘</a><a href="#" class="social-link" aria-label="Instagram">📷</a><a href="#" class="social-link" aria-label="Twitter">🐦</a></div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="bmi.html">BMI Calculator</a></li><li><a href="appointment.html">Book Appointment</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">General Practice</a></li><li><a href="services.html">Immunizations</a></li><li><a href="services.html">Family Health</a></li><li><a href="services.html">Paediatric Care</a></li></ul></div>
+        <div class="footer-col"><h4>Contact Info</h4><ul><li><a href="#">📍 123 Health Street, Melbourne VIC 3000</a></li><li><a href="tel:+61312345678">📞 (03) 1234 5678</a></li><li><a href="mailto:info@wellspringclinic.com.au">✉️ info@wellspringclinic.com.au</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 WellSpring Family Clinic. All rights reserved.</span><span><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></span></div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+  <script>
+    // Set minimum date to today
+    const dateInput = document.getElementById('apptDate');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+    }
+  </script>
+</body>
+</html>

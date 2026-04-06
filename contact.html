@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact WellSpring Family Clinic – phone, address, map, email, and a direct contact form to send us a message." />
+  <meta name="keywords" content="contact clinic, clinic address, email clinic, medical centre location Melbourne" />
+  <title>Contact Us – WellSpring Family Clinic</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="WellSpring Family Clinic Home">
+        <div class="logo-icon" aria-hidden="true">✚</div>
+        <span>WellSpring<br><small style="font-size:0.65rem;font-weight:400;font-family:'DM Sans',sans-serif;opacity:0.7">Family Clinic</small></span>
+      </a>
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+        <li role="none"><a href="services.html" role="menuitem">Services</a></li>
+        <li role="none"><a href="bmi.html" role="menuitem">BMI Calculator</a></li>
+        <li role="none"><a href="appointment.html" role="menuitem">Appointments</a></li>
+        <li role="none"><a href="about.html" role="menuitem">About Us</a></li>
+        <li role="none"><a href="contact.html" role="menuitem" class="active">Contact</a></li>
+        <li role="none"><a href="appointment.html" class="nav-cta" role="menuitem">Book Now</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Toggle mobile menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <header class="page-hero" aria-labelledby="contact-page-title">
+    <div class="container">
+      <div class="tag" style="background:rgba(255,255,255,0.15);color:var(--gold-light)">Get in Touch</div>
+      <h1 id="contact-page-title">Contact Us</h1>
+      <p>Have a question or need assistance? Our friendly team is ready to help. Send us a message or give us a call.</p>
+    </div>
+  </header>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section" aria-labelledby="contact-section-heading">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Contact Form -->
+        <div class="contact-form-card reveal-left">
+          <div class="tag">Send Us a Message</div>
+          <h2 id="contact-section-heading" style="margin-bottom:8px;font-size:1.8rem">We'd Love to Hear from You</h2>
+          <p style="margin-bottom:32px;font-size:0.9rem">Fill in the form below and we'll get back to you within 1 business day.</p>
+
+          <form id="contactForm" novalidate aria-label="Contact form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Full Name <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+                <input type="text" id="contactName" name="name" class="form-input" placeholder="Jane Smith" aria-required="true" aria-describedby="contactNameError" />
+                <div class="error-msg" id="contactNameError" role="alert">Please enter your name.</div>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+                <input type="email" id="contactEmail" name="email" class="form-input" placeholder="jane@example.com" aria-required="true" aria-describedby="contactEmailError" />
+                <div class="error-msg" id="contactEmailError" role="alert">Please enter a valid email.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone">Phone Number <small style="color:var(--text-light)">(optional)</small></label>
+              <input type="tel" id="contactPhone" name="phone" class="form-input" placeholder="04XX XXX XXX" />
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+              <select id="contactSubject" name="subject" class="form-select" aria-required="true" aria-describedby="contactSubjectError">
+                <option value="">— Select a subject —</option>
+                <option>General Enquiry</option>
+                <option>Appointment Question</option>
+                <option>Billing & Payments</option>
+                <option>Medical Records Request</option>
+                <option>Feedback & Complaints</option>
+                <option>Telehealth Information</option>
+                <option>Other</option>
+              </select>
+              <div class="error-msg" id="contactSubjectError" role="alert">Please select a subject.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Your Message <span style="color:var(--green-mid)" aria-hidden="true">*</span></label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                class="form-textarea"
+                style="min-height:150px"
+                placeholder="Please describe your enquiry in as much detail as possible. We aim to respond within 1 business day..."
+                aria-required="true"
+                aria-describedby="contactMessageError"
+              ></textarea>
+              <div class="error-msg" id="contactMessageError" role="alert">Please enter your message.</div>
+            </div>
+
+            <div style="background:var(--green-pale);border-radius:var(--radius-sm);padding:16px;margin-bottom:24px;font-size:0.85rem;color:var(--text-mid)">
+              <strong>🔒 Privacy:</strong> Your information is handled in accordance with our Privacy Policy and the Australian Privacy Act 1988. We will never share your details with third parties.
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:16px">
+              ✉️ Send Message
+            </button>
+          </form>
+
+          <!-- Success -->
+          <div id="contactSuccess" style="display:none;text-align:center;padding:40px" role="alert" aria-live="polite">
+            <div style="font-size:4rem;margin-bottom:16px" aria-hidden="true">✅</div>
+            <h3 style="color:var(--green-dark);margin-bottom:12px">Message Sent!</h3>
+            <p style="color:var(--text-mid);margin-bottom:24px">Thank you for contacting us. A member of our team will reply to your email within 1 business day.</p>
+            <a href="index.html" class="btn btn-primary">← Back to Home</a>
+          </div>
+        </div>
+
+        <!-- Info Column -->
+        <div class="contact-info-col">
+
+          <div class="contact-detail-card reveal delay-1" role="region" aria-label="Clinic address">
+            <div class="info-icon" aria-hidden="true">📍</div>
+            <div>
+              <h4>Our Address</h4>
+              <p>123 Health Street, Melbourne VIC 3000, Australia</p>
+              <p style="font-size:0.8rem;color:var(--text-light);margin-top:4px">Accessible via tram stops 12 & 14. Free parking available on-site.</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-card reveal delay-2" role="region" aria-label="Phone number">
+            <div class="info-icon" aria-hidden="true">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+61312345678" style="color:var(--text-dark)">(03) 1234 5678</a></p>
+              <p style="font-size:0.8rem;color:var(--text-light);margin-top:4px">Mon–Fri: 8AM–6PM | Sat: 9AM–2PM</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-card reveal delay-3" role="region" aria-label="Email address">
+            <div class="info-icon" aria-hidden="true">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:info@wellspringclinic.com.au" style="color:var(--text-dark)">info@wellspringclinic.com.au</a></p>
+              <p style="font-size:0.8rem;color:var(--text-light);margin-top:4px">We respond within 1 business day.</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-card reveal delay-4" role="region" aria-label="Opening hours">
+            <div class="info-icon" aria-hidden="true">🕐</div>
+            <div>
+              <h4>Opening Hours</h4>
+              <div style="display:grid;gap:4px;font-size:0.9rem">
+                <div style="display:flex;justify-content:space-between"><span>Monday – Friday</span><strong>8:00 AM – 6:00 PM</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>Saturday</span><strong>9:00 AM – 2:00 PM</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>Sunday</span><strong style="color:var(--text-light)">Closed</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>Emergency Line</span><strong style="color:var(--green-mid)">24/7</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map Placeholder -->
+          <div class="map-card reveal delay-5" role="region" aria-label="Clinic location map">
+            <div class="map-placeholder">
+              <div class="map-icon" aria-hidden="true">🗺️</div>
+              <p>123 Health Street, Melbourne</p>
+              <small>Deploy site to see embedded Google Map</small>
+              <a href="https://maps.google.com/?q=123+Health+Street+Melbourne" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:12px;font-size:0.8rem;padding:8px 18px">
+                Open in Google Maps ↗
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EMERGENCY BANNER ===== -->
+  <section style="background:var(--green-dark);padding:48px 0;" aria-label="Emergency information">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px" class="reveal">
+        <div style="color:white">
+          <div style="font-size:1.8rem;margin-bottom:4px" aria-hidden="true">🆘</div>
+          <h3 style="color:white;margin-bottom:8px">Medical Emergency?</h3>
+          <p style="color:rgba(255,255,255,0.75);max-width:520px">If you are experiencing a life-threatening emergency, please call <strong style="color:var(--gold-light)">Triple Zero (000)</strong> immediately or visit your nearest Emergency Department. Do not use this contact form for emergencies.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="tel:000" class="btn" style="background:#e05252;color:white;border:none">🆘 Call 000</a>
+          <a href="tel:+61312345678" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5)">📞 Clinic Line</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:16px"><div class="logo-icon">✚</div><span>WellSpring<br><small style="font-size:0.65rem;font-weight:400;opacity:0.7">Family Clinic</small></span></a>
+          <p>Providing compassionate, expert healthcare to families in our community since 2009.</p>
+          <div class="social-links"><a href="#" class="social-link" aria-label="Facebook">📘</a><a href="#" class="social-link" aria-label="Instagram">📷</a><a href="#" class="social-link" aria-label="Twitter">🐦</a></div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="bmi.html">BMI Calculator</a></li><li><a href="appointment.html">Book Appointment</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">General Practice</a></li><li><a href="services.html">Immunizations</a></li><li><a href="services.html">Family Health</a></li><li><a href="services.html">Paediatric Care</a></li></ul></div>
+        <div class="footer-col"><h4>Contact Info</h4><ul><li><a href="#">📍 123 Health Street, Melbourne VIC 3000</a></li><li><a href="tel:+61312345678">📞 (03) 1234 5678</a></li><li><a href="mailto:info@wellspringclinic.com.au">✉️ info@wellspringclinic.com.au</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 WellSpring Family Clinic. All rights reserved.</span><span><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></span></div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

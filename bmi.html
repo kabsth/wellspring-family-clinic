@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free BMI Calculator from WellSpring Family Clinic. Enter your height and weight to find out your Body Mass Index and health category." />
+  <meta name="keywords" content="BMI calculator, body mass index, health, weight, height, underweight, normal, overweight, obese" />
+  <title>BMI Calculator – WellSpring Family Clinic</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="WellSpring Family Clinic Home">
+        <div class="logo-icon" aria-hidden="true">✚</div>
+        <span>WellSpring<br><small style="font-size:0.65rem;font-weight:400;font-family:'DM Sans',sans-serif;opacity:0.7">Family Clinic</small></span>
+      </a>
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+        <li role="none"><a href="services.html" role="menuitem">Services</a></li>
+        <li role="none"><a href="bmi.html" role="menuitem" class="active">BMI Calculator</a></li>
+        <li role="none"><a href="appointment.html" role="menuitem">Appointments</a></li>
+        <li role="none"><a href="about.html" role="menuitem">About Us</a></li>
+        <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        <li role="none"><a href="appointment.html" class="nav-cta" role="menuitem">Book Now</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Toggle mobile menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <header class="page-hero" aria-labelledby="bmi-page-title">
+    <div class="container">
+      <div class="tag" style="background:rgba(255,255,255,0.15);color:var(--gold-light)">Health Tools</div>
+      <h1 id="bmi-page-title">BMI Calculator</h1>
+      <p>Enter your height and weight to calculate your Body Mass Index and discover your health category instantly.</p>
+    </div>
+  </header>
+
+  <!-- ===== BMI CALCULATOR ===== -->
+  <section class="section" aria-labelledby="calc-heading">
+    <div class="container">
+      <div class="bmi-wrapper">
+
+        <!-- Calculator Form -->
+        <div class="bmi-form-card reveal-left">
+          <div class="tag">Calculate Your BMI</div>
+          <h2 id="calc-heading" style="margin-bottom:8px;font-size:1.8rem">Find Out Your BMI</h2>
+          <p style="margin-bottom:32px;font-size:0.9rem">Use the formula: BMI = weight (kg) ÷ height (m)²</p>
+
+          <form id="bmiForm" novalidate aria-label="BMI Calculator Form">
+            <!-- Height -->
+            <div class="form-group">
+              <label for="height">Height <span aria-hidden="true">*</span></label>
+              <div class="input-row">
+                <input
+                  type="number"
+                  id="height"
+                  name="height"
+                  placeholder="e.g. 170"
+                  min="50" max="300"
+                  step="0.1"
+                  aria-required="true"
+                  aria-describedby="heightError"
+                />
+                <select id="heightUnit" name="heightUnit" aria-label="Height unit">
+                  <option value="cm">cm</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+              <div class="error-msg" id="heightError" role="alert">Please enter a valid height.</div>
+            </div>
+
+            <!-- Weight -->
+            <div class="form-group">
+              <label for="weight">Weight <span aria-hidden="true">*</span> <small style="color:var(--text-light)">(kg)</small></label>
+              <div class="input-row">
+                <input
+                  type="number"
+                  id="weight"
+                  name="weight"
+                  placeholder="e.g. 70"
+                  min="10" max="300"
+                  step="0.1"
+                  aria-required="true"
+                  aria-describedby="weightError"
+                />
+                <select aria-label="Weight unit (fixed)" disabled style="background:var(--green-pale);border:2px solid #e0ebe5;border-left:1px solid #e0ebe5;border-radius:0 8px 8px 0;padding:14px 18px;font-weight:600;color:var(--green-dark);min-width:80px">
+                  <option>kg</option>
+                </select>
+              </div>
+              <div class="error-msg" id="weightError" role="alert">Please enter a valid weight.</div>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary" style="flex:1">
+                🧮 Calculate BMI
+              </button>
+              <button type="button" id="bmiReset" class="btn btn-outline" style="flex:0 0 auto">
+                ↺ Reset
+              </button>
+            </div>
+          </form>
+
+          <!-- Result -->
+          <div class="bmi-result" id="bmiResult" role="region" aria-live="polite" aria-label="BMI result">
+            <div style="font-size:0.8rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Your BMI</div>
+            <div class="bmi-number" id="bmiNumber" aria-label="BMI value">—</div>
+            <div class="bmi-category" id="bmiCategory">—</div>
+            <div class="bmi-gauge-wrap" aria-hidden="true">
+              <div class="bmi-gauge">
+                <div class="bmi-marker" id="bmiMarker"></div>
+              </div>
+              <div class="gauge-labels">
+                <span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span>
+              </div>
+            </div>
+            <p class="bmi-info" id="bmiAdvice"></p>
+            <a href="appointment.html" class="btn btn-primary" style="margin-top:20px;display:inline-flex">
+              📅 Book a Health Consultation
+            </a>
+          </div>
+        </div>
+
+        <!-- Sidebar Info -->
+        <div class="bmi-sidebar">
+          <div class="bmi-scale-card reveal delay-1">
+            <div class="tag">BMI Scale</div>
+            <h4>Understanding Your BMI</h4>
+            <div class="scale-row">
+              <div class="scale-dot dot-blue" aria-hidden="true"></div>
+              <span>Underweight</span>
+              <span>Below 18.5</span>
+            </div>
+            <div class="scale-row">
+              <div class="scale-dot dot-green" aria-hidden="true"></div>
+              <span>Normal Weight</span>
+              <span>18.5 – 24.9</span>
+            </div>
+            <div class="scale-row">
+              <div class="scale-dot dot-yellow" aria-hidden="true"></div>
+              <span>Overweight</span>
+              <span>25 – 29.9</span>
+            </div>
+            <div class="scale-row">
+              <div class="scale-dot dot-red" aria-hidden="true"></div>
+              <span>Obese</span>
+              <span>30 and above</span>
+            </div>
+          </div>
+
+          <div class="bmi-tip-card reveal delay-2">
+            <h4>⚠️ BMI Limitations</h4>
+            <p>BMI is a useful screening tool, but it doesn't directly measure body fat or account for muscle mass, age, gender, or ethnicity. Always consult a healthcare professional for a complete health assessment.</p>
+          </div>
+
+          <div class="bmi-tip-card reveal delay-3" style="border-left-color:var(--gold)">
+            <h4>💡 Healthy Tips</h4>
+            <p>Maintain a healthy BMI by combining regular physical activity (at least 30 min/day), a balanced diet rich in vegetables and whole grains, and adequate sleep of 7–9 hours per night.</p>
+          </div>
+
+          <div class="bmi-tip-card reveal delay-4" style="border-left-color:#60a5fa;background:#eff6ff">
+            <h4>📞 Talk to Our Doctors</h4>
+            <p>If your BMI falls outside the normal range, our GPs can help you develop a personalised health plan. Book a consultation today — we're here to help.</p>
+            <a href="appointment.html" class="btn btn-primary" style="margin-top:16px;font-size:0.85rem;padding:10px 20px">Book Now →</a>
+          </div>
+
+          <!-- BMI Formula card -->
+          <div class="service-full-card reveal delay-5" style="background:var(--green-dark)">
+            <div style="color:var(--gold-light);font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">The Formula</div>
+            <h3 style="color:white;font-size:1.5rem;margin-bottom:8px">BMI = kg ÷ m²</h3>
+            <p style="color:rgba(255,255,255,0.7);font-size:0.85rem">Where <strong style="color:var(--gold-light)">kg</strong> is your weight in kilograms and <strong style="color:var(--gold-light)">m²</strong> is your height in metres, squared.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="background:linear-gradient(135deg,var(--green-dark),var(--green-mid));padding:80px 0;">
+    <div class="container" style="text-align:center">
+      <div class="reveal">
+        <h2 style="color:white;margin-bottom:16px">Ready to Take the Next Step?</h2>
+        <p style="color:rgba(255,255,255,0.8);max-width:520px;margin:0 auto 36px">Our doctors can help you interpret your BMI result and create a personalised health plan for you.</p>
+        <a href="appointment.html" class="btn btn-gold">📅 Book a Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:16px"><div class="logo-icon">✚</div><span>WellSpring<br><small style="font-size:0.65rem;font-weight:400;opacity:0.7">Family Clinic</small></span></a>
+          <p>Providing compassionate, expert healthcare to families in our community since 2009.</p>
+          <div class="social-links"><a href="#" class="social-link" aria-label="Facebook">📘</a><a href="#" class="social-link" aria-label="Instagram">📷</a><a href="#" class="social-link" aria-label="Twitter">🐦</a></div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="bmi.html">BMI Calculator</a></li><li><a href="appointment.html">Book Appointment</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">General Practice</a></li><li><a href="services.html">Immunizations</a></li><li><a href="services.html">Family Health</a></li><li><a href="services.html">Paediatric Care</a></li></ul></div>
+        <div class="footer-col"><h4>Contact Info</h4><ul><li><a href="#">📍 123 Health Street, Melbourne VIC 3000</a></li><li><a href="tel:+61312345678">📞 (03) 1234 5678</a></li><li><a href="mailto:info@wellspringclinic.com.au">✉️ info@wellspringclinic.com.au</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 WellSpring Family Clinic. All rights reserved.</span><span><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></span></div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
